@@ -286,3 +286,4 @@ function mkp_home_css() {
 	$css = str_replace( array( 'url(fonts/', 'url(img/' ), array( 'url(' . MKP_URL . 'assets/fonts/', 'url(' . MKP_URL . 'assets/img/' ), $css );
 	echo '<style>' . $css . '.splash .lib{display:block;padding:0}.splash i:before{animation-duration:2.4s}</style>' . "\n";
 }
+require_once MKP_DIR . 'majlis/masrah.php';
