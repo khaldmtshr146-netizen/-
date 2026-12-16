@@ -272,3 +272,17 @@ function mkp_maj_page() {
 		echo '</section>';
 	}
 }
+
+/* ---------- سرعة الواجهة الأولى ---------- */
+/** يضع التنسيقات داخل صفحة الواجهة نفسها، فتظهر شاشة الشعار دون انتظار ملفات أخرى. */
+function mkp_home_css() {
+	ob_start();
+	mkp_theme_boot();
+	echo preg_replace( '/<link[^>]+>\s*/', '', ob_get_clean() ); // يبقى سطر الوضع الليلي فقط
+	$css = '';
+	foreach ( array( 'assets/style.css', 'assets/plus.css', 'majlis/majlis.css' ) as $f ) {
+		$css .= (string) file_get_contents( MKP_DIR . $f ) . "\n";
+	}
+	$css = str_replace( array( 'url(fonts/', 'url(img/' ), array( 'url(' . MKP_URL . 'assets/fonts/', 'url(' . MKP_URL . 'assets/img/' ), $css );
+	echo '<style>' . $css . '.splash .lib{display:block;padding:0}.splash i:before{animation-duration:2.4s}</style>' . "\n";
+}
